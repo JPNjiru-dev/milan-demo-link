@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 const origin="https://br-silent-meadow-bhcxhgdx-milandental.compute.c-10.eu-central-1.aws.neon.tech/"
 await fs.mkdir("dist",{recursive:true})
-const queue=["index.html","reception.html","milan.css","style.css","milan.js","app.js","guide.js","lucide.min.js","topics.png","smile.png","glass.png","care.png","title.woff2","body.woff2"]
+const queue=["index.html","reception.html","milan.css","style.css","milan.js","app.js","guide.js","lucide.min.js","topics.webp","smile.webp","glass.webp","care.webp","title.woff2","body.woff2"]
 for(const name of queue){
  const r=await fetch(origin+name,{signal:AbortSignal.timeout(45000)})
  if(!r.ok)throw Error(name+" "+r.status)
