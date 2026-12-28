@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 const origin="https://br-silent-meadow-bhcxhgdx-milandental.compute.c-10.eu-central-1.aws.neon.tech/"
 await fs.mkdir("dist",{recursive:true})
-const queue=["index.html","reception.html","milan.css","style.css","milan.js","app.js","guide.js","lucide.min.js","topics.png","smile.png","glass.png","title.woff2","body.woff2"]
+const queue=["index.html","reception.html","milan.css","style.css","milan.js","app.js","guide.js","lucide.min.js","topics.png","smile.png","glass.png","care.png","title.woff2","body.woff2"]
 for(const name of queue){
  const r=await fetch(origin+name,{signal:AbortSignal.timeout(45000)})
  if(!r.ok)throw Error(name+" "+r.status)
@@ -15,7 +15,7 @@ for(const name of queue){
 }
 const guide=await fs.readFile("dist/guide.js","utf8")
 const names=Array.from(guide.matchAll(/^\["([^"]+)","/gm),m=>m[1])
-if(names.length!==25)throw Error("Check treatment directory")
+if(names.length!==27)throw Error("Check treatment directory")
 const page=await fetch(origin+"treatment.html")
 if(!page.ok)throw Error("Treatment template missing")
 const html=await page.text()
