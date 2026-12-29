@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 const origin="https://br-silent-meadow-bhcxhgdx-milandental.compute.c-10.eu-central-1.aws.neon.tech/"
 await fs.mkdir("dist",{recursive:true})
-const queue=["index.html","reception.html","milan.css","style.css","milan.js","app.js","guide.js","lucide.min.js","topics.webp","smile.webp","glass.webp","care.webp","title.woff2","body.woff2"]
+const queue=["index.html","privacy.html","reception.html","milan.css","style.css","milan.js","app.js","guide.js","lucide.min.js","topics.webp","smile.webp","glass.webp","care.webp","title.woff2","body.woff2"]
 for(const name of queue){
  const r=await fetch(origin+name,{signal:AbortSignal.timeout(45000)})
  if(!r.ok)throw Error(name+" "+r.status)
@@ -20,3 +20,4 @@ const page=await fetch(origin+"treatment.html")
 if(!page.ok)throw Error("Treatment template missing")
 const html=await page.text()
 for(const title of names)await fs.writeFile("dist/care-"+title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".html",html.replace(/<title>[^<]+<\/title\s*>/,"<title>"+title+" | Milan Dental</title>"))
+
